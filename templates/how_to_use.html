@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-VTon - How to Use Device</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .nav-btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .nav-btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Section Styles */
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .section p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Steps Container */
+        .steps-container {
+            display: grid;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .step {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .step-number {
+            min-width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .step-content h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #e9d5ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .image-caption {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .image-caption h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .image-caption p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            margin: 0;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .info-box h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box p {
+            color: #0c5460;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* Start Button */
+        .start-diagnostic-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .start-diagnostic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">E-VTon</div>
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn nav-btn-secondary">Home</a>
+            <a href="about.html" class="nav-btn nav-btn-secondary">About</a>
+            <button class="nav-btn nav-btn-primary" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>How to Use E-VTon Device</h1>
+        <p>Follow these simple steps to perform accurate eye diagnostics and early glaucoma detection</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Understanding Glaucoma Section -->
+        <div class="section">
+            <h2>
+                <span class="section-icon">👁️</span>
+                Understanding Glaucoma
+            </h2>
+            <p>
+                Glaucoma is a group of eye conditions that damage the optic nerve, which is vital for good vision. 
+                This damage is often caused by abnormally high pressure in your eye and is one of the leading causes 
+                of blindness for people over the age of 60.
+            </p>
+            <p>
+                <strong>Early detection is crucial:</strong> Glaucoma can occur at any age but is more common in older adults. 
+                Many forms of glaucoma have no warning signs. The effect is so gradual that you may not notice a change 
+                in vision until the condition is at an advanced stage.
+            </p>
+            
+            <div class="info-box">
+                <h4>ℹ️ Why E-VTon?</h4>
+                <p>
+                    E-VTon combines ultrasonic technology with tonometry to provide accurate, non-invasive eye pressure 
+                    measurements and early glaucoma detection. Our system makes professional-grade eye diagnostics 
+                    accessible to everyone, enabling early intervention and better outcomes.
+                </p>
+            </div>
+        </div>
+
+        <!-- Device Images Section -->
+        <div class="section">
+            <h2>
+                <span class="section-icon">📷</span>
+                E-VTon Device Overview
+            </h2>
+            <div class="image-gallery">
+                <div class="image-card">
+                    <!-- Replace the placeholder div below with your actual image -->
+                    <!-- <img src="assets/images/device-image-1.jpg" alt="E-VTon Device Front View"> -->
+                    <div class="image-placeholder">
+                        [Upload Device Image 1 Here]
+                    </div>
+                    <div class="image-caption">
+                        <h4>E-VTon Device - Front View</h4>
+                        <p>The main diagnostic unit with ultrasonic sensor and display screen</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <!-- Replace the placeholder div below with your actual image -->
+                    <!-- <img src="assets/images/device-image-2.jpg" alt="E-VTon Device in Use"> -->
+                    <div class="image-placeholder">
+                        [Upload Device Image 2 Here]
+                    </div>
+                    <div class="image-caption">
+                        <h4>E-VTon Device - In Use</h4>
+                        <p>Proper positioning and usage demonstration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step-by-Step Instructions -->
+        <div class="section">
+            <h2>
+                <span class="section-icon">📋</span>
+                Step-by-Step Instructions
+            </h2>
+            
+            <div class="warning-box">
+                <h4>⚠️ Important Safety Information</h4>
+                <p>
+                    Ensure the device is properly calibrated before use. Do not use if you have any eye injuries or 
+                    infections. This device is for screening purposes only and does not replace professional medical diagnosis.
+                </p>
+            </div>
+
+            <div class="steps-container">
+                <!-- STEP 1 - Replace this content with your actual step -->
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>STEP 1: Power On and Setup</h3>
+                        <p>
+                            Turn on the E-VTon device using the power button. Wait for the initialization screen to complete. 
+                            Ensure the device shows "Ready" status before proceeding. Clean the sensor tip with the provided 
+                            sanitizing wipes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 2 - Replace this content with your actual step -->
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>STEP 2: Patient Preparation</h3>
+                        <p>
+                            Have the patient sit comfortably in a well-lit area. Ask them to remove glasses or contact lenses. 
+                            Ensure the patient is relaxed and explain the procedure to reduce anxiety, which can affect eye 
+                            pressure readings.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 3 - Replace this content with your actual step -->
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>STEP 3: Position the Device</h3>
+                        <p>
+                            Hold the E-VTon device perpendicular to the patient's eye at approximately 10-15mm distance. 
+                            The device will automatically detect the optimal distance using ultrasonic sensors. Wait for 
+                            the green indicator light confirming proper positioning.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 4 - Replace this content with your actual step -->
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>STEP 4: Perform Measurement</h3>
+                        <p>
+                            Press and hold the measurement button. Ask the patient to look straight ahead without blinking. 
+                            The device will emit a brief ultrasonic pulse (patient won't feel anything). The measurement 
+                            takes approximately 2-3 seconds. You'll hear a beep when complete.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 5 - Replace this content with your actual step -->
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>STEP 5: Review Results</h3>
+                        <p>
+                            The device will display the intraocular pressure (IOP) reading in mmHg and the distance measurement. 
+                            The system automatically analyzes the data and displays a glaucoma detection status: "No Glaucoma Detected" 
+                            or "Glaucoma Risk Detected - Consult Physician". Repeat for the other eye.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 6 - Replace this content with your actual step -->
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>STEP 6: Save and Sync Data</h3>
+                        <p>
+                            Press the "Save" button on the device to store the reading. The device automatically syncs with 
+                            the E-VTon platform via Bluetooth/WiFi. You can view detailed results, historical trends, and 
+                            recommendations on the dashboard. Print or email the report to the patient.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <h4>💡 Pro Tips</h4>
+                <p>
+                    • Take measurements at the same time each day for consistent results<br>
+                    • Perform 2-3 measurements per eye and average the results<br>
+                    • Ensure proper device calibration weekly<br>
+                    • Keep the device clean and store in the provided case<br>
+                    • Battery should be charged to at least 50% before use
+                </p>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="btn-container">
+            <button class="start-diagnostic-btn" onclick="startDiagnostic()">
+                Start Diagnostic Session →
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2025 E-VTon - Eye Health Diagnostic Platform. All rights reserved.</p>
+        <p style="margin-top: 10px; opacity: 0.8;">For support, contact: support@evton.com</p>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('How to Use page loaded');
+            // In real implementation, verify authentication token here
+            // If not authenticated, redirect to login
+            // Example:
+            // if (!isAuthenticated()) {
+            //     window.location.href = 'login.html';
+            // }
+        });
+
+        function startDiagnostic() {
+            // Navigate to dashboard for starting diagnostic
+            console.log('Starting diagnostic session...');
+            window.location.href = 'dashboard.html';
+        }
+
+        function logout() {
+            // Clear authentication and redirect to login
+            if (confirm('Are you sure you want to logout?')) {
+                console.log('Logging out...');
+                // Clear any stored authentication tokens
+                // localStorage.removeItem('authToken'); // Don't use in artifacts
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>
