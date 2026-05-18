@@ -3,7 +3,7 @@
 A simple system to estimate or simulate **eye tonometry** (measurement of intraocular pressure) for educational or proof‑of‑concept purposes. This project is not a medical device and should not be used for clinical diagnosis.
 
 ## Overview
-Tonometry is a test that measures the pressure inside the eye (intraocular pressure, or IOP), which is important for screening conditions like glaucoma. [web:12][web:15]  
+Tonometry is a test that measures the pressure inside the eye (intraocular pressure, or IOP), which is important for screening conditions like glaucoma.  
 This project demonstrates:
 - Basic IOP estimation or simulation using images or signals.
 - A clean interface for viewing or logging results.
